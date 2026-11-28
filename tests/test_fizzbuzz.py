@@ -8,3 +8,6 @@ def test_returns_number_as_text():
 
 def test_returns_fizz_for_multiple_of_3():
     assert fizz_buzz(3) == "Fizz"
+
+def test_returns_buzz_for_multiple_of_5():
+    assert fizz_buzz(5) == "Buzz"
