@@ -11,3 +11,6 @@ def test_returns_fizz_for_multiple_of_3():
 
 def test_returns_buzz_for_multiple_of_5():
     assert fizz_buzz(5) == "Buzz"
+
+def test_returns_fizzbuzz_for_multiple_of_15():
+    assert fizz_buzz(15) == "FizzBuzz"
