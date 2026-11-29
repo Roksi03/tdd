@@ -11,15 +11,19 @@ class Bug:
 
 class BugTracker:
     def __init__(self):
-        pass
+        self._bugs = {}
+        self.next_id = 1
     def report(self,title,severity = "medium"):
-        pass
+        bug = Bug(self.next_id,title,severity)
+        self._bugs[bug.id] = bug
+        self.next_id+=1
+        return bug.id
     def get(self,bug_id):
-        pass
+        return self._bugs[bug_id]
     def close(self,bug_id):
         pass
     def open(self,bug_id):
-        pass
+        return list(self._bugs.values())
+
     def count_by_severity(self,severity):
         pass
-    
