@@ -10,20 +10,38 @@ class Bug:
 
 
 class BugTracker:
+
     def __init__(self):
         self._bugs = {}
-        self.next_id = 1
-    def report(self,title,severity = "medium"):
-        bug = Bug(self.next_id,title,severity)
-        self._bugs[bug.id] = bug
-        self.next_id+=1
-        return bug.id
-    def get(self,bug_id):
-        return self._bugs[bug_id]
-    def close(self,bug_id):
-        pass
-    def open(self,bug_id):
-        return list(self._bugs.values())
+        self._next_id = 1
 
-    def count_by_severity(self,severity):
-        pass
+    def report(self, title, severity="medium"):
+        if not title.strip():
+            raise ValueError("Title cannot be empty")
+
+        if severity not in SEVERITIES:
+            raise ValueError(f"Unknown severity: {severity}")
+
+        bug = Bug(self._next_id, title.strip(), severity)
+        self._bugs[bug.id] = bug
+        self._next_id += 1
+
+        return bug.id
+
+    def get(self, bug_id):
+        return self._bugs[bug_id]
+
+    def close(self, bug_id):
+        self.get(bug_id).is_open = False
+
+    def open_bugs(self):
+        return [
+            bug for bug in self._bugs.values()
+            if bug.is_open
+        ]
+
+    def count_by_severity(self, severity):
+        return sum(
+            1 for bug in self.open_bugs()
+            if bug.severity == severity
+        )

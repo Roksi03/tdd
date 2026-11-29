@@ -34,7 +34,7 @@ def test_unknown_severity_raises_error(tracker):
 
 @pytest.mark.parametrize("title",["","  "])
 def test_empty_title_raises_error(tracker,title):
-    with pytest.raises(ValueError,match="Empty title"):
+    with pytest.raises(ValueError,match="Title cannot be empty"):
         tracker.report(title)
 
 def test_getting_unknown_bug_raises_error(tracker):
